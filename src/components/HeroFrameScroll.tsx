@@ -175,6 +175,10 @@ export default function HeroFrameScroll() {
     const markReady = () => {
       if (video.duration) videoDurationRef.current = video.duration;
       setIsVideoReady(true);
+      if (typeof window !== "undefined") {
+        (window as any).__HERO_VIDEO_READY = true;
+        window.dispatchEvent(new CustomEvent("hero-video-ready"));
+      }
     };
 
     const handleLoadedMetadata = () => {
@@ -206,7 +210,7 @@ export default function HeroFrameScroll() {
     // holding back for a gesture), show the Earth / let the user proceed anyway.
     // The video will start playing correctly on the first user swipe/tap.
     const iosTimeout = window.setTimeout(() => {
-      setIsVideoReady(true);
+      markReady();
     }, 3000);
 
     return () => {
@@ -1112,26 +1116,7 @@ export default function HeroFrameScroll() {
             }`}
           />
 
-          {!isVideoReady && (
-            <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-black/85 backdrop-blur-md transition-opacity duration-500 pointer-events-auto">
-              <div className="flex flex-col items-center gap-4">
-                <div className="relative w-16 h-16 flex items-center justify-center">
-                  <div className="absolute inset-0 rounded-full border-[3px] border-green-500/20" />
-                  <div className="absolute inset-0 rounded-full border-[3px] border-t-green-400 border-r-transparent border-b-transparent border-l-transparent animate-spin" />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/logo-white.png" alt="PABT Foundation" className="h-7 w-auto" />
-                </div>
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-xs font-bold tracking-widest text-green-400 uppercase animate-pulse">
-                    Loading Cinematic Video...
-                  </span>
-                  <span className="text-xs font-mono text-gray-400">
-                    {bufferProgress}% Loaded
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
+          {/* Second circular loading screen removed — video buffering now integrates seamlessly into the initial PABT splash loader */}
 
           <div
             className={`absolute top-12 sm:top-16 z-20 flex flex-col items-center text-center px-4 transition-all duration-500 cubic-bezier(0.16, 1, 0.3, 1) ${

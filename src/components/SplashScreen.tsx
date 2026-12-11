@@ -9,23 +9,46 @@ export default function SplashScreen() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // This splash screen now runs only once on initial website load (mount).
-    // It does not block or slow down client-side page transitions.
     setVisible(true);
     setFading(false);
     setEntered(false);
     setProgress(0);
 
-    const duration = 1600; // Elegant and snappy loading duration
     const enterTimer = setTimeout(() => setEntered(true), 50);
+
+    let currentProgress = 0;
+    let isVideoReady = false;
+    let isSimDone = false;
+
+    // Listen for Hero video readiness event
+    const handleVideoReady = () => {
+      isVideoReady = true;
+    };
+    window.addEventListener("hero-video-ready", handleVideoReady);
+
+    // If hero video was already ready before this mounted
+    if ((window as any).__HERO_VIDEO_READY) {
+      isVideoReady = true;
+    }
 
     const start = performance.now();
     let frame: number;
+
     const tick = (now: number) => {
       const elapsed = now - start;
-      const pct = Math.min(100, (elapsed / duration) * 100);
-      setProgress(pct);
-      if (pct < 100) {
+      // Smoothly advance progress up to 90% over 1.2s, waiting for video
+      const targetMin = Math.min(90, (elapsed / 1200) * 90);
+
+      // If video is ready (or after a safety fallback of 3.5s), ramp to 100%
+      if (isVideoReady || elapsed > 3500) {
+        currentProgress = Math.min(100, currentProgress + 3);
+      } else {
+        currentProgress = Math.min(targetMin, currentProgress + 1.5);
+      }
+
+      setProgress(currentProgress);
+
+      if (currentProgress < 100) {
         frame = requestAnimationFrame(tick);
       } else {
         setFading(true);
@@ -37,8 +60,9 @@ export default function SplashScreen() {
     return () => {
       clearTimeout(enterTimer);
       cancelAnimationFrame(frame);
+      window.removeEventListener("hero-video-ready", handleVideoReady);
     };
-  }, []); // Empty dependency array ensures it only runs once on initial page load
+  }, []);
 
   if (!visible) return null;
 

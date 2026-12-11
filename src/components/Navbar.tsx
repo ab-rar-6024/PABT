@@ -62,6 +62,7 @@ export default function Navbar() {
   const navLinks = [
     { name: "About PABT", href: "/about" },
     { name: "Our 5 Missions", href: "/missions", hasMega: true },
+    { name: "Our Team", href: "/our-team" },
     { name: "Projects", href: "/projects" },
     { name: "Events", href: "/upcoming-events" },
     { name: "Insights", href: "/insights" },

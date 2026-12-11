@@ -11,17 +11,17 @@ export default function ImpactPage() {
       name: "Nature",
       theme: "nature",
       metrics: [
-        { value: "1.2M+", label: "Trees Planted", sublabel: "Native forests across Rajasthan & Sundarbans." },
-        { value: "128", label: "Water Bodies Restored", sublabel: "Lakes, ponds, and local community wetlands." },
-        { value: "87%", label: "Sapling Survival", sublabel: "Verified through regular field audits." },
+        { value: "34K", label: "Trees Planted", sublabel: "Native forests across Rajasthan & Sundarbans." },
+        { value: "12", label: "Water Bodies Restored", sublabel: "Lakes, ponds, and local community wetlands." },
+        { value: "67%", label: "Sapling Survival", sublabel: "Verified through regular field audits." },
       ],
     },
     {
       name: "Circularity",
       theme: "circular",
       metrics: [
-        { value: "18K+", label: "Tonnes Waste Diverted", sublabel: "Diverted from municipal landfills and waterways." },
-        { value: "210K+", label: "Carbon Avoided (Tonnes)", sublabel: "Calculated through composting and reuse loops." },
+        { value: "2K", label: "Tonnes Waste Diverted", sublabel: "Diverted from municipal landfills and waterways." },
+        { value: "12K", label: "Carbon Avoided (Tonnes)", sublabel: "Calculated through composting and reuse loops." },
         { value: "1.2K", label: "Farms Transitioned", sublabel: "Transitioned to chemical-free sustainable farming." },
       ],
     },
@@ -29,17 +29,17 @@ export default function ImpactPage() {
       name: "Clean Energy",
       theme: "future",
       metrics: [
-        { value: "42", label: "Off-Grid Villages Powered", sublabel: "Solar micro-grids in high-altitude Ladakh villages." },
-        { value: "3.4M+", label: "EV Km Enabled", sublabel: "EV charging infrastructure powered by solar." },
-        { value: "46", label: "Climate Tech Pilots", sublabel: "Innovations backed to resolve local climate adaptation." },
+        { value: "6", label: "Off-Grid Villages Powered", sublabel: "Solar micro-grids in high-altitude Ladakh villages." },
+        { value: "18K", label: "EV Km Enabled", sublabel: "EV charging infrastructure powered by solar." },
+        { value: "6K", label: "Climate Tech Pilots", sublabel: "Innovations backed to resolve local climate adaptation." },
       ],
     },
     {
       name: "ESG & CSR",
       theme: "esg",
       metrics: [
-        { value: "74", label: "Enterprise Partners", sublabel: "Corporates transitioning to verified sustainable operations." },
-        { value: "210+", label: "Sustainability Audits", sublabel: "Water, waste, and energy audits conducted." },
+        { value: "17", label: "Enterprise Partners", sublabel: "Corporates transitioning to verified sustainable operations." },
+        { value: "32+", label: "Sustainability Audits", sublabel: "Water, waste, and energy audits conducted." },
         { value: "96", label: "Disclosure Reports Filed", sublabel: "Aligned to BRSR, GRI, and global standards." },
       ],
     },
@@ -47,9 +47,9 @@ export default function ImpactPage() {
       name: "Community",
       theme: "community",
       metrics: [
-        { value: "310", label: "Green Schools Engaged", sublabel: "With active student climate councils and compost units." },
-        { value: "1.9K+", label: "Communities Reached", sublabel: "Villages and neighborhoods receiving sustainability training." },
-        { value: "34K+", label: "Volunteers Mobilized", sublabel: "Taking part in plantations, cleanups, and green audits." },
+        { value: "34", label: "Green Schools Engaged", sublabel: "With active student climate councils and compost units." },
+        { value: "118+", label: "Communities Reached", sublabel: "Villages and neighborhoods receiving sustainability training." },
+        { value: "2K", label: "Volunteers Mobilized", sublabel: "Taking part in plantations, cleanups, and green audits." },
       ],
     },
   ];
